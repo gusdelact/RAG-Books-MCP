@@ -1,0 +1,28 @@
+[project]
+name = "rag-books-mcp-v2"
+version = "2.2.0"
+description = "MCP Server v2 con RAG sobre ESL, ISLP, FES, PDSH y R4DS. Carga ChromaDB desde un dataset publicado en HF Hub (separación código/datos)."
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Gustavo de la Cruz Tovar" },
+]
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "chromadb>=0.5.0",
+    "sentence-transformers>=2.2.0",
+    "gradio[mcp]>=5.50.0,<6",
+    "huggingface_hub>=0.24.0",
+    "pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["rag_books_mcp"]
+
+[project.scripts]
+rag-books-mcp-v2 = "rag_books_mcp.server:main"
+rag-books-mcp-v2-app = "rag_books_mcp.app:main"
